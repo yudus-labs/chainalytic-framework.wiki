@@ -1,1 +1,1 @@
-Welcome to the loopchain-db-analyzer wiki!
+https://github.com/duyyudus/loopchain-db-analyzer/wiki/Initial-report-on-loopchain-DB-and-Elastic
