@@ -1,0 +1,28 @@
+==== Structure of loopchain database ( LevelDB )
+
+There are 2 databases
+
+* Block database ( `../data/mainnet/.storage` )
+- Structured data
+- Plain text
+- Stores block and TX data in form of JSON records
+** Hash value of block and TX is also the key of JSON record
+
+* SCORE database ( `../data/mainnet/.score_data` )
+- Structured data
+- Byte array
+- It is encoded by link:https://msgpack.org[MessagePack] binary serialization format ( Python `msgpack` package )
+- Stores IISS and smart contract data in form of JSON records
+- Still not sure how data is encoded due to lacking of documentation
+
+==== How to get useful data ?
+
+Basically, data is NOT raw. As long as we know how to fully decode it, we can query for data directly from `leveldb` that is also very efficient already.
+
+In short, as we are not dealing with raw text data ( like natural language, generic unstructured text, logs, etc.. ), no need for Elastic at all.
+
+==== What's next ?
+
+1. Procedure for mirroring citizen node DB in realtime using `rsync`. The reason is LevelDB does not allow multi-instances, only one process can access it at one time.
+2. Figure out the rule of SCORE database encoding.
+3. Build an alternative Python API. Just note that, the official API provided by ICON cover most of functionality already. We should consider if it worth the effort.
