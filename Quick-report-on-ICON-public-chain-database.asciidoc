@@ -15,7 +15,7 @@ There are 2 main databases ( LevelDB )
 - Stores IISS and smart contract data in form of JSON-like records
 - Still not sure how data is encoded due to lacking of documentation
 
-==== How to get useful data, do we need Elastic ?
+==== How to get useful data efficiently, do we need Elastic ?
 
 Basically, data is NOT raw. As long as we know how to fully decode it, we can query for data directly from LevelDB that is also very efficient already. There is also a Python package link:https://pypi.org/project/plyvel/[`plyvel`] that is awesome for working with LevelDB.
 
