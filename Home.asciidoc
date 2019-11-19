@@ -1,1 +1,1 @@
-link:https://github.com/duyyudus/loopchain-db-analyzer/wiki/Quick-report-on-loopchain-database[Quick report on loopchain database]
+link:https://github.com/duyyudus/loopchain-db-analyzer/wiki/Quick-report-on-ICON-public-chain-database[Quick report on ICON public chain database]
