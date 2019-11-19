@@ -1,18 +1,18 @@
-==== Structure of loopchain database ( LevelDB )
+==== Database structure of ICON public chain ( loopchain )
 
-There are 2 databases
+There are 2 main databases ( LevelDB )
 
 * Block database ( `../data/mainnet/.storage` )
 - Structured data
 - Plain text
-- Stores block and TX data in form of JSON records
-** Hash value of block and TX is also the key of JSON record
+- Stores block and TX data in form of JSON-like records
+** Hash value of block and TX is also the key of record
 
 * SCORE database ( `../data/mainnet/.score_data` )
 - Structured data
 - Byte array
-- It is encoded by link:https://msgpack.org[MessagePack] binary serialization format ( Python link:https://pypi.org/project/msgpack/[`msgpack`] package )
-- Stores IISS and smart contract data in form of JSON records
+- It is encoded by link:https://msgpack.org[MessagePack] binary serialization format ( Python package link:https://pypi.org/project/msgpack/[`msgpack`] )
+- Stores IISS and smart contract data in form of JSON-like records
 - Still not sure how data is encoded due to lacking of documentation
 
 ==== How to get useful data, do we need Elastic ?
@@ -23,6 +23,6 @@ In short, as we are not dealing with raw text data ( like natural language, gene
 
 ==== What's next ?
 
-1. Automated procedure for mirroring citizen node DB using `rsync`. The reason is LevelDB does not allow multi-instances, only one process can access it at one time.
+1. Automated procedure for mirroring citizen node DB using `rsync`. The reason is LevelDB does not allow multi-instances, only one process can access it at one time. In our case, the main DB is taken and locked by citizen node, so we need its clone to access data.
 2. Figure out the rule of SCORE database encoding.
 3. Build an extensive Python API maybe ? Just note that, the official API provided by ICON cover most of functionality already. We need to specify exactly what we need that isn't implemented in official API, and consider if it worth the effort.
