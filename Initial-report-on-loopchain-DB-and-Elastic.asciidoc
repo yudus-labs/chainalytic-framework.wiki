@@ -23,6 +23,6 @@ In short, as we are not dealing with raw text data ( like natural language, gene
 
 ==== What's next ?
 
-1. Procedure for mirroring citizen node DB in realtime using `rsync`. The reason is LevelDB does not allow multi-instances, only one process can access it at one time.
+1. Automated procedure for mirroring citizen node DB using `rsync`. The reason is LevelDB does not allow multi-instances, only one process can access it at one time.
 2. Figure out the rule of SCORE database encoding.
-3. Build an alternative Python API. Just note that, the official API provided by ICON cover most of functionality already. We should consider if it worth the effort.
+3. Build an alternative Python API maybe ?, just note that, the official API provided by ICON cover most of functionality already. We should consider if it worth the effort.
